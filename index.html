@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>창업과 진로탐색의 이해 · 14주차 · 한 학기의 기록과 기말 진로 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root{
+  --ink:#14202e; --ink2:#3d4f63; --muted:#64788c;
+  --bg:#f4f8fd; --card:#ffffff;
+  --blue:#0b6fe0; --blue-d:#084f9e; --blue-l:#e3f0fd; --blue-m:#bcd9fa;
+  --green:#00a67e; --green-d:#00755c; --green-l:#e0f6ef; --green-m:#b2e8d8;
+  --orange:#ff7a1a; --orange-d:#d95f00; --orange-l:#fff1e4;
+  --line:#d7e3ef;
+  --shadow:0 6px 20px rgba(11,60,110,.10);
+  --shadow-lg:0 14px 34px rgba(11,60,110,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+button,[role="button"],select,summary{min-height:2.25rem}
+h1,h2,h3{line-height:1.3;margin:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 70px}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1060px;margin:0 auto;padding:8px 18px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav-in a{text-decoration:none;color:var(--ink2);font-weight:600;font-size:.86rem;padding:8px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.nav-in a:hover{background:var(--blue-l);color:var(--blue-d)}
+.nav-in a.on{background:var(--blue);color:#fff}
+.nav-in a.grn.on{background:var(--green)}
+.hero{margin-top:22px;border-radius:22px;padding:38px 32px 30px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,#0b6fe0 0%,#0b8fb8 52%,#00a67e 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 1.6px,transparent 1.7px);background-size:22px 22px;opacity:.5}
+.hero>*{position:relative}
+.hero .kicker{font-weight:700;font-size:.92rem;letter-spacing:.02em;background:rgba(255,255,255,.18);display:inline-block;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(1.7rem,4.6vw,2.6rem);font-weight:800;margin:16px 0 8px;letter-spacing:-.01em}
+.hero p.sub{font-size:1.05rem;opacity:.95;margin:0 0 22px;max-width:680px}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.goal{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:14px 16px}
+.goal b{display:block;font-size:.8rem;opacity:.85;margin-bottom:4px}
+.goal span{font-weight:600;font-size:.95rem}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-weight:700}
+.flow .step{background:#fff;color:var(--blue-d);border-radius:999px;padding:8px 16px;font-size:.92rem}
+.flow .step.g{color:var(--green-d)}
+.flow .arr{font-size:1.1rem;opacity:.9}
+section{margin-top:46px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.sec-num{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;color:#fff;box-shadow:var(--shadow)}
+.blue .sec-num{background:linear-gradient(135deg,var(--blue),#2f9be8)}
+.green .sec-num{background:linear-gradient(135deg,var(--green),#2bc493)}
+.sec-head h2{font-size:1.45rem;font-weight:800}
+.sec-head p{margin:4px 0 0;color:var(--ink2);font-size:.96rem}
+.part-band{border-radius:16px;padding:14px 20px;font-weight:800;font-size:1.05rem;color:#fff;margin-bottom:18px;box-shadow:var(--shadow)}
+.blue .part-band{background:linear-gradient(90deg,var(--blue-d),var(--blue))}
+.green .part-band{background:linear-gradient(90deg,var(--green-d),var(--green))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rec-card{border-radius:16px;padding:20px;border:1px solid var(--blue-m);background:linear-gradient(160deg,#fff 55%,var(--blue-l));box-shadow:var(--shadow);transition:transform .15s;cursor:pointer;text-align:left;font:inherit;width:100%}
+.rec-card:hover{transform:translateY(-3px)}
+.rec-card.active{outline:3px solid var(--blue);outline-offset:2px}
+.rec-card .tag{display:inline-block;background:var(--blue);color:#fff;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.rec-card h3{font-size:1.08rem;margin-bottom:10px}
+.rec-card ul{margin:0;padding-left:18px;color:var(--ink2);font-size:.94rem}
+.rec-card ul b{color:var(--ink)}
+.rec-detail{margin-top:14px;background:#fff;border:1px solid var(--blue-m);border-left:6px solid var(--blue);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.rec-detail h3{margin-bottom:6px}
+.rec-detail p{margin:4px 0;color:var(--ink2)}
+.progress-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.progress-top b{font-size:1.05rem}
+.progress-top span{color:var(--blue-d);font-weight:800}
+.progress-top span.grn{color:var(--green-d)}
+.pbar{height:16px;border-radius:999px;background:var(--blue-l);overflow:hidden;margin-top:10px}
+.pbar>div{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--blue),#39a0ff);transition:width .4s}
+.pbar.green>div{background:linear-gradient(90deg,var(--green),#2bc493)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--ink2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.week{background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue-m);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 10px rgba(11,60,110,.06)}
+.week.done{border-left-color:var(--blue)}
+.week.todo{border-left-color:#c3cfdb}
+.week.searching{border-left-color:#ffb020}
+.week-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.week-head .wk{font-weight:800;font-size:1rem;background:var(--blue-l);color:var(--blue-d);border-radius:8px;padding:3px 10px}
+.week-head .hint{font-size:.88rem;color:var(--ink2)}
+/* collect section: larger, more readable type */
+#collect .sec-head p{font-size:1.06rem}
+#collect .progress-top b{font-size:1.18rem}
+#collect .progress-top span{font-size:1.06rem}
+#collect .legend{font-size:.97rem}
+#collect .week{padding:18px 18px}
+#collect .week-head{gap:12px}
+#collect .week-head .wk{font-size:1.18rem;padding:5px 13px}
+#collect .week-head .hint{font-size:1.1rem;color:var(--ink);font-weight:600;line-height:1.5}
+#collect .status-btn{font-size:1rem;padding:9px 18px}
+.padlet-badge{background:var(--green);color:#fff;font-weight:800;font-size:.92rem;border-radius:999px;padding:5px 13px}
+.status-group{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.status-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-weight:700;font-size:.84rem;cursor:pointer;color:var(--ink2);font-family:inherit}
+.status-btn.sel-done{background:var(--blue);border-color:var(--blue);color:#fff}
+.status-btn.sel-todo{background:#8fa3b5;border-color:#8fa3b5;color:#fff}
+.status-btn.sel-found{background:var(--blue);border-color:var(--blue);color:#fff}
+.status-btn.sel-searching{background:#ffb020;border-color:#ffb020;color:#5c3a00}
+.status-btn.sel-none{background:#8fa3b5;border-color:#8fa3b5;color:#fff}
+.btn{border:none;border-radius:12px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;font-size:.98rem;box-shadow:var(--shadow)}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-d)}
+/* portfolio guide cards */
+.pf-item{border-radius:16px;padding:20px;margin-bottom:14px;border:1px solid var(--green-m);background:linear-gradient(165deg,#fff 60%,var(--green-l));box-shadow:var(--shadow)}
+.pf-item .no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;margin-right:8px;vertical-align:-8px}
+.pf-item.last{border-color:#ffc9a3;background:linear-gradient(165deg,#fff 60%,var(--orange-l))}
+.pf-item.last .no{background:var(--orange)}
+.pf-item h3{display:inline;font-size:1.1rem}
+.pf-item .desc{color:var(--ink2);font-size:.94rem;margin:10px 0 10px}
+.pf-item .desc b{color:var(--ink)}
+.pf-example{background:#fff;border:1px dashed var(--green-m);border-radius:10px;padding:10px 14px;font-size:.92rem;color:var(--ink2);margin:8px 0}
+.pf-example b{color:var(--green-d);display:block;font-size:.8rem;margin-bottom:2px}
+.pf-item.last .pf-example{border-color:#ffc9a3}
+.pf-item.last .pf-example b{color:var(--orange-d)}
+.pf-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.understand-btn{border:1.5px solid var(--green-m);background:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;color:var(--ink2)}
+.understand-btn.on{background:var(--green);border-color:var(--green);color:#fff}
+.star-btn{border:1.5px solid var(--green-m);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;color:var(--ink2)}
+.star-btn.on{background:#ffb020;border-color:#ffb020;color:#5c3a00}
+.tip{background:#fff;border:1px dashed var(--green);border-radius:12px;padding:12px 16px;font-size:.9rem;color:var(--green-d);margin-bottom:16px}
+.tip b{color:var(--green-d)}
+.ex-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ex-btn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink2)}
+.ex-btn.on{border-color:var(--orange);background:var(--orange-l);color:var(--orange-d)}
+.ex-panel{background:#fff;border:1px solid var(--line);border-top:6px solid var(--orange);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-height:170px}
+.ex-panel h3{font-size:1.15rem;margin-bottom:8px}
+.ex-panel p{color:var(--ink2);margin:6px 0}
+.ex-panel .quote{font-size:1.12rem;font-weight:800;color:var(--ink);background:var(--orange-l);border-radius:12px;padding:14px 16px;margin:10px 0}
+.badge-virtual{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:.8rem;border-radius:999px;padding:4px 12px}
+.fmt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fmt-btn{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 12px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;text-align:left;color:var(--ink);box-shadow:0 3px 10px rgba(11,60,110,.05)}
+.fmt-btn small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;margin-top:3px}
+.fmt-btn.on{border-color:var(--green);background:var(--green-l);color:var(--green-d)}
+.fmt-detail{margin-top:14px;background:#fff;border:1px solid var(--green-m);border-left:6px solid var(--green);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.fmt-detail h3{margin-bottom:6px}
+.fmt-detail p{margin:4px 0;color:var(--ink2)}
+.fmt-detail .submit{display:inline-block;margin-top:8px;background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:.88rem}
+.fmt-caution{margin-top:12px;background:var(--orange-l);border:1px solid #ffc9a3;border-radius:10px;padding:10px 14px;color:var(--orange-d);font-weight:700;font-size:.93rem}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;box-shadow:0 3px 10px rgba(11,60,110,.05)}
+.check-btn{flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:1.2rem;cursor:pointer;color:transparent}
+.check-btn.on{background:var(--green);border-color:var(--green);color:#fff}
+.check-item h3{font-size:1rem}
+.check-item p{margin:2px 0 0;color:var(--ink2);font-size:.92rem}
+.check-item.done{border-color:var(--green-m);background:var(--green-l)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.86rem}
+.save-note{margin-top:18px;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border:3px solid #ffd23f;border-radius:16px;padding:14px 18px;box-shadow:0 10px 26px rgba(0,40,80,.28);max-width:640px;transition:background .25s,color .25s,border-color .25s}
+.save-note .save-ico{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:800}
+.save-note .save-txt b{display:block;font-size:1.08rem;font-weight:800;color:var(--green-d);line-height:1.35}
+.save-note .save-txt span{display:block;font-size:.92rem;font-weight:600;color:var(--ink2);line-height:1.45}
+.save-note.saved{background:var(--green);border-color:#fff;color:#fff}
+.save-note.saved .save-ico{background:#fff;color:var(--green-d)}
+.save-note.saved .save-txt b{color:#fff}
+.save-note.saved .save-txt span{color:rgba(255,255,255,.92)}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+@media(max-width:760px){
+  .goals,.grid3{grid-template-columns:1fr}
+  .status-group{margin-left:0}
+  .hero{padding:28px 20px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in" id="topnav">
+  <a href="#records">기록 돌아보기</a>
+  <a href="#collect">기록 모으기</a>
+  <a href="#portfolio">포트폴리오 가이드</a>
+  <a href="#example">예시로 배우기</a>
+  <a href="#formats">표현 방식</a>
+  <a href="#checklist">제출 전 점검</a>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <span class="kicker">창업과 진로탐색의 이해 · 14주차</span>
+  <h1>한 학기의 기록과<br>기말 진로 포트폴리오</h1>
+  <p class="sub">오늘은 2주차부터 13주차까지 남긴 기록을 가볍게 확인하고, 기말 포트폴리오에 무엇을 어떻게 담으면 되는지 읽고 이해하는 시간입니다. 이 페이지에서 길게 쓸 것은 없습니다 — 눌러서 확인하고, 예시를 읽고, 방향만 잡으면 됩니다.</p>
+  <div class="goals">
+    <div class="goal"><b>학습목표 1</b><span>2~13주차 기록이 어디에 있는지 탭 한 번으로 표시한다</span></div>
+    <div class="goal"><b>학습목표 2</b><span>포트폴리오 1~10번에 무엇을 담는지 예시로 이해한다</span></div>
+    <div class="goal"><b>학습목표 3</b><span>선택한 작품 형식의 분량과 제출 방법을 확인한다</span></div>
+  </div>
+  <div class="flow">
+    <span class="step">전반부 · 한 학기 돌아보기 (탭으로 확인)</span><span class="arr">→</span>
+    <span class="step g">후반부 · 포트폴리오 가이드 읽기</span>
+  </div>
+  <div><div class="save-note" id="saveNote" role="status" aria-live="polite"><span class="save-ico" id="saveIco"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></span><span class="save-txt"><b id="saveTitle">이 기기에 자동 저장됩니다</b><span id="saveSub">표시를 바꾸면 바로 저장돼요 · 같은 기기·브라우저로 다시 열면 표시가 이어집니다 · 다른 기기에서는 이어지지 않습니다</span></span></div></div>
+</header>
+
+<!-- 전반부 -->
+<section class="blue" id="records">
+  <div class="part-band">전반부 · 한 학기 기록 돌아보기</div>
+  <div class="sec-head"><div class="sec-num">1</div><div>
+    <h2>내가 남긴 기록의 종류</h2>
+    <p>오늘 찾을 기록은 크게 세 묶음입니다. 카드를 눌러 각 묶음에서 무엇을 챙기면 되는지 확인하세요. 새로 쓸 필요 없이, 이미 남긴 기록을 찾기만 하면 됩니다.</p>
+  </div></div>
+  <div class="grid3" id="recGrid">
+    <button type="button" class="rec-card active" data-rec="0">
+      <span class="tag">나를 관찰하며 남긴 기록</span>
+      <h3>당시의 문장과 장면</h3>
+      <ul>
+        <li><b>현재의 나</b> · 라이프 디자인 대시보드 — 예: “건강 4점, 운동을 계속 미뤄서”처럼 점수와 이유 한 줄</li>
+        <li><b>선택의 기준</b> · 가치 카드에서 고른 단어(예: 자율성), 커리어 앵커 결과와 내 해석 한 줄</li>
+        <li><b>몰입의 단서</b> · GTJ — 예: “11/3 친구 시간표 세 안을 비교할 때 1시간이 금방 갔다”</li>
+      </ul>
+    </button>
+    <button type="button" class="rec-card" data-rec="1">
+      <span class="tag">가능성을 넓히며 남긴 기록</span>
+      <h3>미래를 상상한 글과 자료</h3>
+      <ul>
+        <li><b>오디세이 플랜</b> · 세 가지 미래에 붙인 제목 — 예: “지금 길: 도서관 사서”, “다른 길: 동아리 운영자”</li>
+        <li><b>중간보고서</b> · 나를 설명한 원문 문장 — 예: “나는 사람을 돕는 일을 좋아한다”</li>
+        <li><b>진로 정보와 지원 자원</b> · 예: 교내 프로그램 신청 기간·조건을 표로 정리한 글</li>
+      </ul>
+    </button>
+    <button type="button" class="rec-card" data-rec="2">
+      <span class="tag">직접 확인하며 남긴 기록</span>
+      <h3>예상과 실제 경험</h3>
+      <ul>
+        <li><b>작은 실험</b> · 예상과 실제 — 예: 예상 “설명하면 바로 이해할 것”, 실제 “표로 바꾸니 질문이 줄었다”</li>
+        <li><b>활동 후 성찰</b> · 나에게 남은 질문 — 예: “정리할 때와 설명할 때 중 뭐가 더 즐겁지?”</li>
+        <li><b>AI 역량</b> · 13주차 개인 진단 결과 화면 + 패들렛 성찰 글 (서로 다른 기록 두 개)</li>
+      </ul>
+    </button>
+  </div>
+  <div class="rec-detail" id="recDetail"></div>
+</section>
+
+<section class="blue" id="collect">
+  <div class="sec-head"><div class="sec-num">2</div><div>
+    <h2>기록 모으기 확인 (2~13주차)</h2>
+    <p>타이핑할 필요 없습니다. 주차마다 <b>버튼 하나만 탭</b>하세요. 일반 주차는 기록을 찾았는지 <b>모음 / 찾는 중 / 없음</b>으로, <b>4·6주차 영상 강의</b>는 <b>미학습 / 학습 완료</b>로 표시합니다 — 오늘은 어디까지 했는지 확인하는 것만으로 충분합니다.</p>
+  </div></div>
+  <div class="progress-wrap">
+    <div class="progress-top"><b>기록 모으기 진행률</b><span id="progText">0 / 12주차 완료</span></div>
+    <div class="pbar"><div id="progBar"></div></div>
+    <div class="legend">
+      <span><i style="background:var(--blue)"></i>모음 · 학습 완료 (완료로 계산)</span>
+      <span><i style="background:#ffb020"></i>찾는 중</span>
+      <span><i style="background:#8fa3b5"></i>없음 · 미학습</span>
+      <span>일반 주차는 ‘모음’, 4·6주차 영상 강의는 ‘학습 완료’를 완료로 셉니다.</span>
+    </div>
+  </div>
+  <div id="weekList"></div>
+  <p style="color:var(--muted);font-size:1rem;margin-top:6px">💡 일반 주차에서 아직 못 찾은 기록은 ‘찾는 중’이나 ‘없음’으로, 4·6주차 영상 강의는 ‘미학습’으로 두고 넘어가세요. 오늘은 어디까지 했는지 확인하는 것만으로 충분합니다.</p>
+</section>
+
+<!-- 후반부 -->
+<section class="green" id="portfolio">
+  <div class="part-band">후반부 · 기말 진로 포트폴리오 안내</div>
+  <div class="sec-head"><div class="sec-num">3</div><div>
+    <h2>포트폴리오 1~10번 가이드</h2>
+    <p>한 학기의 기록으로 지금의 나와 방학에 확인할 질문을 설명하는 <b>개인 진로 포트폴리오 1개</b>를 만듭니다. 아래 카드는 <b>쓰는 곳이 아니라 읽는 가이드</b>입니다. 각 항목에서 무엇을 담는지, 어떤 기록을 쓰면 되는지, 예시는 어떤 모습인지 확인하고 ‘이해했어요’를 눌러 보세요. 실제 작성은 내 문서에서 천천히 하면 됩니다.</p>
+  </div></div>
+  <div class="tip"><b>쓰는 순서는 반대로!</b> 읽는 사람은 1번부터 보지만, 쓰는 사람은 <b>2번 활동 지도부터</b> 시작하면 쉽습니다. 2~10번을 채운 뒤 마지막에 1번을 쓰세요. 희망 직업을 아직 정하지 않아도 괜찮습니다.</div>
+  <div class="progress-wrap" style="margin-bottom:16px">
+    <div class="progress-top"><b>가이드 이해 확인</b><span class="grn" id="pfProgText">0 / 10 항목 이해</span></div>
+    <div class="pbar green"><div id="pfProgBar"></div></div>
+  </div>
+  <div id="pfList"></div>
+</section>
+
+<section class="green" id="example">
+  <div class="sec-head"><div class="sec-num">4</div><div>
+    <h2>예시로 배우기 <span class="badge-virtual">수업용 가상 사례</span></h2>
+    <p>한 학생의 포트폴리오가 어떻게 이어지는지 단계별로 눌러 보세요. ‘돕는 일을 좋아한다’는 문장이 두 장면을 만나 방학 실험으로 이어집니다. 읽는 것만으로 1~10번의 흐름이 보입니다.</p>
+  </div></div>
+  <div class="ex-steps" id="exSteps">
+    <button type="button" class="ex-btn on" data-ex="0">1 · 그때의 문장</button>
+    <button type="button" class="ex-btn" data-ex="1">2 · 장면 하나 · GTJ</button>
+    <button type="button" class="ex-btn" data-ex="2">3 · 장면 둘 · 내 미래로 가는 길 찾기</button>
+    <button type="button" class="ex-btn" data-ex="3">4 · 지금의 문장</button>
+    <button type="button" class="ex-btn" data-ex="4">5 · 남은 질문과 방학 실험</button>
+  </div>
+  <div class="ex-panel" id="exPanel"></div>
+</section>
+
+<section class="green" id="formats">
+  <div class="sec-head"><div class="sec-num">5</div><div>
+    <h2>표현 방식 14가지 선택 도우미</h2>
+    <p>필수 내용은 10가지이며, 표현 방식은 아래 14가지 중에서 고릅니다. 카드를 눌러 만드는 법과 제출 형식을 확인하고, 마음에 드는 방식 하나를 골라 두세요. 여기서 고른 것이 정답은 아닙니다 — 나중에 바꿔도 됩니다.</p>
+  </div></div>
+  <div class="fmt-grid" id="fmtGrid"></div>
+  <div class="fmt-detail" id="fmtDetail">
+    <h3>방식을 골라 보세요</h3>
+    <p>가지고 있는 기록을 가장 읽기 쉽게 보여줄 형식을 고르는 것이 기준입니다. 페이지로 구성하는 작품은 <b>10페이지 이상</b>, 다른 형식은 필수 내용 10가지를 순서대로 담고 1~10번을 따라 읽을 수 있게 표시하세요.</p>
+  </div>
+</section>
+
+<section class="green" id="checklist">
+  <div class="sec-head"><div class="sec-num">6</div><div>
+    <h2>제출 전 확인</h2>
+    <p>포트폴리오를 다 만든 뒤, 독자가 내 생각의 근거를 찾고 방학 계획을 따라갈 수 있는지 네 가지를 눌러 점검하세요. 지금은 읽고 감만 잡아 두면 됩니다.</p>
+  </div></div>
+  <div id="checkList">
+    <div class="check-item"><button type="button" class="check-btn" aria-label="기록 점검">✓</button><div><h3>기록</h3><p>내가 실제로 남긴 문장이나 경험이 보여서, 읽는 사람이 내 생각의 근거를 찾을 수 있나요?</p></div></div>
+    <div class="check-item"><button type="button" class="check-btn" aria-label="해석 점검">✓</button><div><h3>해석</h3><p>한 학기 활동을 돌아보며 무엇이 달라졌거나 더 분명해졌는지 내 말로 설명했나요?</p></div></div>
+    <div class="check-item"><button type="button" class="check-btn" aria-label="계획 점검">✓</button><div><h3>계획</h3><p>방학에 하려는 행동을 해보면 내가 궁금한 질문에 답할 수 있나요?</p></div></div>
+    <div class="check-item"><button type="button" class="check-btn" aria-label="제출물 점검">✓</button><div><h3>제출물</h3><p>1~10번을 순서대로 따라갈 수 있나요? 제출할 파일이나 링크를 직접 열어 글과 자료가 잘 보이는지, 영상은 끝까지 재생되는지 확인했나요? 링크는 교수자가 열 수 있어야 합니다.</p></div></div>
+  </div>
+  <p id="checkMsg" style="font-weight:800;color:var(--green-d)"></p>
+</section>
+
+<footer>
+  <p>이 사이트는 14주차 강의 구성안을 바탕으로 만들었습니다. 전반부는 한 학기 기록 확인, 후반부는 기말 진로 포트폴리오 가이드입니다. ‘예시로 배우기’의 학생 사례는 수업용 가상 사례입니다. 이 페이지는 읽고 눌러서 확인하는 안내용 페이지로, 길게 작성하는 입력란은 두지 않았습니다.</p>
+</footer>
+</div>
+
+<script>
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* same-device auto save (localStorage) */
+var STORAGE_KEY="wk14-portfolio-state-v1";
+var savedState={};
+try{var rawSaved=localStorage.getItem(STORAGE_KEY);if(rawSaved)savedState=JSON.parse(rawSaved)||{};}catch(e){savedState={};}
+var appState={
+  rec:(typeof savedState.rec==="number"&&savedState.rec>=0&&savedState.rec<=2)?savedState.rec:0,
+  weeks:(savedState.weeks&&typeof savedState.weeks==="object")?savedState.weeks:{},
+  understood:(savedState.understood&&typeof savedState.understood==="object")?savedState.understood:{},
+  stars:Array.isArray(savedState.stars)?savedState.stars:[],
+  ex:(typeof savedState.ex==="number"&&savedState.ex>=0&&savedState.ex<=4)?savedState.ex:0,
+  fmt:(typeof savedState.fmt==="number"&&savedState.fmt>=-1&&savedState.fmt<=13)?savedState.fmt:-1,
+  checks:Array.isArray(savedState.checks)?savedState.checks:[]
+};
+function saveState(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(appState));}catch(e){}
+  var el=document.getElementById("saveNote");
+  var title=document.getElementById("saveTitle");
+  var sub=document.getElementById("saveSub");
+  if(el&&title&&sub){
+    el.classList.add("saved");
+    el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
+    title.textContent="✓ 자동 저장됨 — 방금 표시가 이 기기에 저장됐어요";
+    sub.textContent="같은 기기·브라우저로 다시 열면 그대로 이어집니다 · 다른 기기에서는 이어지지 않습니다";
+    clearTimeout(window.__saveT);
+    window.__saveT=setTimeout(function(){
+      el.classList.remove("saved");
+      title.textContent="이 기기에 자동 저장됩니다";
+      sub.textContent="표시를 바꾸면 바로 저장돼요 · 같은 기기·브라우저로 다시 열면 표시가 이어집니다 · 다른 기기에서는 이어지지 않습니다";
+    },2600);
+  }
+}
+
+/* record cards explorer */
+var recData=[
+ {t:"나를 관찰하며 남긴 기록 — 무엇을 챙길까?",p:"대시보드, 일·삶에 대한 관점, 가치 카드, 커리어 앵커, GTJ를 찾으세요. 예를 들어 GTJ라면 “11/3(월) 오후, 친구 시간표 세 안을 비교해 표로 만들었다. 1시간이 금방 갔다”처럼 날짜와 장면이 적힌 메모 자체가 기록입니다. 진단 결과 화면만 캡처하지 말고, 그 아래에 내가 적어 둔 해석 한 줄(“자율성을 골랐지만 정작 시간은 남이 정한 일정에 쓴다”)까지 함께 챙기세요. 포트폴리오 4번(학기 초 기록)에서 주로 씁니다."},
+ {t:"가능성을 넓히며 남긴 기록 — 무엇을 챙길까?",p:"오디세이 플랜, 중간보고서, 진로 정보·지원 자원 탐색 글을 찾으세요. 오디세이 플랜은 세 안의 제목까지(예: “지금 길 / 다른 길 / 돈과 눈치를 안 보는 길”), 중간보고서는 “나는 사람을 돕는 일을 좋아한다” 같은 원문 문장이 보이는 파일로, 진로 정보 글은 “신청 기간 11/10~11/21, 조건: 2학년 이상”처럼 표로 정리한 글 그대로 챙기세요. 중간보고서와 그때 바탕이 된 활동지는 서로 다른 자료이니 각각 찾을 수 있게 해 두세요. 포트폴리오 1번(중간보고서 원문)과 5·6번에서 씁니다."},
+ {t:"직접 확인하며 남긴 기록 — 무엇을 챙길까?",p:"작은 실험의 예상·실제 기록, 활동 후 성찰, 13주차 AI 진단 결과와 패들렛 성찰 글을 찾으세요. 작은 실험은 예상 문장(“안내문을 보여주면 바로 이해할 것이다”)과 실제 결과(“친구가 세 번 되물어 표로 다시 만들었다”)가 한 쌍으로 있어야 합니다. 13주차의 개인 진단 결과(점수·등급 화면)와 그 결과를 읽고 쓴 패들렛 성찰 글은 각각 다른 기록이니 따로 챙기세요. 포트폴리오 5·6·7번에서 씁니다."}
+];
+var recDetail=document.getElementById("recDetail");
+function showRec(i){
+  appState.rec=i;saveState();
+  recDetail.innerHTML="<h3>"+recData[i].t+"</h3><p>"+recData[i].p+"</p>";
+  recDetail.classList.remove("pop");void recDetail.offsetWidth;recDetail.classList.add("pop");
+  document.querySelectorAll(".rec-card").forEach(function(c){c.classList.toggle("active",+c.getAttribute("data-rec")===i);});
+}
+document.querySelectorAll(".rec-card").forEach(function(c){c.addEventListener("click",function(){showRec(+c.getAttribute("data-rec"));});});
+showRec(appState.rec);
+
+/* weeks 2-13 : tap-only status */
+var weekHints={
+ 2:"현재의 나 읽기 · 라이프 디자인 대시보드 — 건강·일·놀이·사랑 점수와 이유 한 줄 (예: “일 6점, 건강 4점”)",
+ 3:"나침반 만들기 · 일·삶 관점 문장, 가치 카드에서 고른 단어(예: 자율성), 커리어 앵커 결과와 해석",
+ 4:"기업가정신 영상 강의",
+ 5:"에너지 지도 · GTJ 메모 — 날짜·활동·집중한 정도가 적힌 줄 (예: “11/3 시간표 비교할 때 몰입”)",
+ 6:"기업가정신 영상 강의",
+ 7:"10/16 · 같은 경험, 다른 즐거움 — 나의 행동과 역할 찾기",
+ 8:"10/23 · 오디세이 플랜",
+ 9:"중간고사 보고서 (LMS)",
+ 10:"11/6 · 내 미래로 가는 길 찾기: 목표 정보와 지원 자원 탐색",
+ 11:"11/13 · 나의 진로 실험 카드",
+ 12:"11/20 · AI가 바꾸는 내 관심 분야와 진로",
+ 13:"11/27 · AI 활용 경험, 나의 판단, 다음 계획"
+};
+var weekState={};
+var weekList=document.getElementById("weekList");
+function isVideoWeek(w){return w===4||w===6;}
+for(var w=2;w<=13;w++){
+  (function(w){
+    weekState[w]="";
+    var video=isVideoWeek(w);
+    var div=document.createElement("div");div.className="week";div.id="week"+w;
+    var buttonsHtml=video
+      ? '<button type="button" class="status-btn" data-st="todo">미학습</button>'+
+        '<button type="button" class="status-btn" data-st="done">학습 완료</button>'
+      : '<button type="button" class="status-btn" data-st="found">모음</button>'+
+        '<button type="button" class="status-btn" data-st="searching">찾는 중</button>'+
+        '<button type="button" class="status-btn" data-st="none">없음</button>';
+    var padletBadge=(w>=7&&w<=13&&w!==9)?'<span class="padlet-badge">패들렛</span>':"";
+    div.innerHTML=
+      '<div class="week-head"><span class="wk">'+w+'주차</span>'+padletBadge+'<span class="hint">'+weekHints[w]+'</span>'+
+      '<span class="status-group">'+buttonsHtml+'</span></div>';
+    weekList.appendChild(div);
+    var btns=div.querySelectorAll(".status-btn");
+    function clearSel(){
+      btns.forEach(function(x){x.classList.remove("sel-done","sel-todo","sel-found","sel-searching","sel-none");});
+      div.classList.remove("done","todo","searching");
+    }
+    btns.forEach(function(b){
+      b.addEventListener("click",function(){
+        var st=b.getAttribute("data-st");
+        if(weekState[w]===st){
+          weekState[w]="";clearSel();updateProgress();return;
+        }
+        weekState[w]=st;
+        clearSel();
+        if(video){
+          b.classList.add(st==="done"?"sel-done":"sel-todo");
+          div.classList.add(st==="done"?"done":"todo");
+        }else{
+          if(st==="found"){b.classList.add("sel-found");div.classList.add("done");}
+          else if(st==="searching"){b.classList.add("sel-searching");div.classList.add("searching");}
+          else{b.classList.add("sel-none");div.classList.add("todo");}
+        }
+        updateProgress();
+      });
+    });
+  })(w);
+}
+function updateProgress(){
+  var n=0;
+  for(var k in weekState){
+    var wk=parseInt(k,10);
+    if(isVideoWeek(wk)){if(weekState[k]==="done")n++;}
+    else{if(weekState[k]==="found")n++;}
+  }
+  document.getElementById("progText").textContent=n+" / 12주차 완료";
+  document.getElementById("progBar").style.width=(n/12*100)+"%";
+  appState.weeks=weekState;saveState();
+}
+/* restore saved week statuses */
+Object.keys(appState.weeks).forEach(function(k){
+  var st=appState.weeks[k];if(!st)return;
+  var btn=document.querySelector('#week'+k+' .status-btn[data-st="'+st+'"]');
+  if(btn)btn.click();
+});
+updateProgress();
+
+/* portfolio guide cards 1-10 (read-only guide + light taps) */
+var pfData=[
+ {no:2,title:"한 학기 활동 지도 Ⅰ — 2차시부터 중간보고서까지",desc:"주차별로 <b>날짜 또는 주차 · 활동명 · 알게 된 점</b>을 적어, 전반부에서 확인한 기록을 시간순으로 나열하는 표라고 생각하세요. 아래 ★는 나중에 자세히 소개하고 싶은 기록을 표시해 두는 용도입니다.",ex:"2주차 · 라이프 디자인 대시보드 · 건강·일·놀이·사랑에 점수를 매기며 나는 일에만 치우쳐 산다는 걸 알게 됐다<br>3주차 · 가치 카드 고르기 · ‘자율성’을 1순위로 골랐고, 남이 정한 일보다 내가 정한 일을 오래 붙잡는다는 걸 확인했다 ★"},
+ {no:3,title:"한 학기 활동 지도 Ⅱ — 중간보고서 이후부터 13주차까지",desc:"2번과 같은 방식으로 이어서 정리합니다. 7주차부터는 패들렛에 남긴 기록이 중심입니다 — <b>7주차 ‘같은 경험, 다른 즐거움 — 나의 행동과 역할 찾기’, 8주차 ‘오디세이 플랜’, 10주차 ‘내 미래로 가는 길 찾기: 목표 정보와 지원 자원 탐색’, 11주차 ‘나의 진로 실험 카드’, 12주차 ‘AI가 바꾸는 내 관심 분야와 진로’, 13주차 ‘AI 활용 경험, 나의 판단, 다음 계획’</b>을 모두 참고하세요. 9주차는 패들렛이 아니라 LMS에 올린 <b>중간고사 보고서</b>입니다.",ex:"11/13 · 11주차 · 패들렛 ‘나의 진로 실험 카드’ · 관심 있는 일을 작게 정해 직접 해보고 결과를 카드에 적었다<br>11/20 · 12주차 · 패들렛 ‘AI가 바꾸는 내 관심 분야와 진로’ · 내 관심 분야에서 AI가 자료 정리부터 대신하기 시작했다는 글을 썼다<br>11/27 · 13주차 · 패들렛 ‘AI 활용 경험, 나의 판단, 다음 계획’ · AI 답을 그대로 믿지 않고 원문과 대조한다는 내 판단과 다음 계획을 적었다"},
+ {no:4,title:"처음에는 왜 그렇게 생각했을까?",desc:"대시보드, 가치 카드, 커리어 앵커, GTJ 등 <b>학기 초에 남긴 모든 기록을 참고</b>하세요. 당시의 문장이나 장면을 보여주고, 왜 중간보고서에 그렇게 썼는지를 덧붙이면 됩니다. 4번은 당시의 나를 이해시키는 자리입니다.",ex:"학기 초 GTJ에 이렇게 적었다 — “11/3(월) 오후, 친구의 시간표 세 안을 비교해 표로 만들었다. 1시간이 금방 갔다.”<br>그래서 중간보고서에 “나는 사람을 돕는 일을 좋아한다”고 썼다. 지금 와서 읽어 보니, 그때 즐거웠던 건 돕는 일 자체보다 친구가 고르기 쉽게 정보를 정리해 준 순간이었다."},
+ {no:5,title:"첫 번째 활동에서 발견한 단서",desc:"모든 기록을 참고해, 활동에서 발견한 단서를 정리합니다. <b>내가 한 일 · 실제로 확인한 점 · 나에게 어떤 의미였는지</b>를 담아 보세요.",ex:"한 일: 8주차 패들렛 ‘오디세이 플랜’에서 5년 뒤 세 가지 미래를 쓰고 각각 제목을 붙였다.<br>확인한 점: 세 안 모두 도서관 안내, 동아리 운영, 멘토링처럼 ‘누군가에게 설명하고 안내하는 장면’이 들어 있었다.<br>의미: 직업 이름은 제각각 달라도, 내가 반복해서 고르는 행동은 ‘정보를 정리해 건네는 일’이라는 걸 알았다."},
+ {no:6,title:"다른 활동에서 발견한 단서",desc:"5번과 <b>다른 활동</b>에서 발견한 단서를 같은 방식으로 정리합니다. 7주차 ‘같은 경험, 다른 즐거움’, 10주차 ‘내 미래로 가는 길 찾기’, 11주차 ‘나의 진로 실험 카드’, 12주차 ‘AI가 바꾸는 내 관심 분야와 진로’, 13주차 ‘AI 활용 경험, 나의 판단, 다음 계획’ 등 패들렛 기록을 비롯해 모든 기록을 참고하세요.",ex:"한 일: 11주차 ‘나의 진로 실험 카드’에 적은 대로 동아리 신입 안내문을 직접 만들어 친구 2명에게 보여줬다.<br>확인한 점: 처음 쓴 글은 친구들이 세 번 되물었지만, 내용을 표로 바꾸자 질문이 한 번으로 줄었다.<br>의미: 나는 말로 설명하는 것보다 표와 목록으로 정리할 때 더 오래 집중했고, 결과도 더 좋았다."},
+ {no:7,title:"기록들을 함께 보니",desc:"5번과 6번의 기록을 비롯해 한 학기의 기록을 함께 놓고 보면서, <b>반복해서 나타난 내 모습</b>이나 <b>활동마다 달랐던 점과 그 상황</b>을 짚어 보세요.",ex:"기록들을 함께 보니, 오디세이 플랜에서도 진로 실험에서도 ‘정보를 표로 정리할 때’ 가장 오래 집중했다는 점이 반복됐다.<br>다른 점도 있었다. 혼자 정리할 때는 1시간이 금방 갔지만, 처음 보는 학우 앞에서 설명할 때는 긴장해서 말이 빨라졌다. 정리하는 일은 자신 있지만, 낯선 사람 앞에서의 설명은 아직 익숙하지 않은 단계다."},
+ {no:8,title:"겨울방학에 확인하고 싶은 질문",desc:"모든 기록을 살펴봐도 <b>아직 궁금한 점</b>과 그 이유를 적어 보세요. 방학에 직접 해보거나 대화로 알아볼 수 있는 질문이 좋습니다.",ex:"질문: 나는 자료를 처음 만들 때와, 친구 반응을 보고 고칠 때 중 언제 더 몰입할까?<br>이유: 오디세이 플랜 기록에도 진로 실험 기록에도 ‘만들었다’는 말만 있고, 고치는 과정의 기분은 적혀 있지 않아서 기록을 살펴봐도 아직 답을 모르겠다."},
+ {no:9,title:"방학에 해볼 첫 행동",desc:"8번 질문에 답할 <b>첫 행동</b>을 정하세요. 언제·무엇을·어떻게 할지를 구체적으로 적어 보세요. 관심 있는 일 해보기, 활동 비교하기, 경험자와 대화하기, 역량 연습하기 중에서 고르면 쉽습니다.",ex:"1월 둘째 주 화요일 오후에 동아리 안내문 새 버전을 표로 다시 만들고(1단계), 그날 저녁 친구에게 보여주며 헷갈리는 부분에 표시해 달라고 한다(2단계). 다음 날 표시된 부분만 고쳐 다시 보내고, 처음 만들 때와 고칠 때 중 언제가 더 집중됐는지 바로 메모한다(3단계)."},
+ {no:10,title:"무엇을 기록하고 언제 돌아볼까?",desc:"활동할 때 <b>무엇을 볼지, 어디에 적을지, 언제 다시 읽을지</b>를 정하면 됩니다. 방학 중의 나에게 남기는 메모라고 생각하세요.",ex:"무엇을: 안내문을 처음 만든 직후와 친구 반응을 보고 고친 직후, 각각 ‘집중한 정도(1~5점)’와 그 이유.<br>어디에: 휴대전화 메모 앱에 날짜와 함께 — 예: “1/14 처음 만듦, 4점, 표 칸을 맞출 때 몰입”.<br>언제 돌아볼까: 1월 마지막 주 일요일 저녁, 그동안의 메모를 나란히 읽고 8번 질문에 답해 본다."},
+ {no:1,title:"그때의 나, 지금의 나 — 마지막에 쓰기",desc:"2~10번을 다 쓴 뒤 <b>마지막에</b> 쓰는 항목입니다. 중간보고서의 <b>원문 문장</b>과 <b>지금 다시 쓴 문장</b>을 나란히 보여주세요. 생각이 달라지지 않았다면, 어느 상황에서 그 생각이 더 분명해졌는지를 보여주세요.",ex:"원문 (중간보고서, 10월): “나는 사람을 돕는 일을 좋아한다.”<br>지금 (12월): “누군가 선택을 어려워할 때, 정보를 비교표로 정리해 건네는 일이 즐겁다.”<br>무엇이 바뀌었나: ‘돕는 일’이라는 넓은 말이 ‘선택을 어려워할 때’라는 상황과 ‘비교표로 정리한다’는 행동으로 구체적으로 바뀌었다. 마음이 뒤집힌 게 아니라, 여러 장면의 기록 덕분에 같은 생각을 정확히 말할 수 있게 됐다.",last:true}
+];
+var pfList=document.getElementById("pfList");
+var understood={};
+pfData.forEach(function(item,idx){
+  var div=document.createElement("div");div.className="pf-item"+(item.last?" last":"");
+  div.innerHTML='<span class="no">'+item.no+'</span><h3>'+item.title+'</h3>'+
+    '<p class="desc">'+item.desc+'</p>'+
+    '<div class="pf-example"><b>이렇게 쓰면 됩니다 (예시)</b>'+item.ex+'</div>'+
+    '<div class="pf-foot"><button type="button" class="understand-btn" data-und="'+idx+'">이해했어요</button></div>';
+  pfList.appendChild(div);
+});
+function updatePfProgress(){
+  var n=Object.keys(understood).filter(function(k){return understood[k];}).length;
+  document.getElementById("pfProgText").textContent=n+" / 10 항목 이해";
+  document.getElementById("pfProgBar").style.width=(n/10*100)+"%";
+  appState.understood=understood;saveState();
+}
+pfList.querySelectorAll("[data-und]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var i=b.getAttribute("data-und");understood[i]=!understood[i];
+    b.classList.toggle("on",!!understood[i]);b.textContent=understood[i]?"✓ 이해했어요":"이해했어요";updatePfProgress();
+  });
+});
+/* restore saved 'understood' marks */
+Object.keys(appState.understood).forEach(function(k){
+  if(!appState.understood[k])return;
+  var b=pfList.querySelector('[data-und="'+k+'"]');
+  if(b)b.click();
+});
+updatePfProgress();
+
+/* example explorer */
+var exData=[
+ {t:"1단계 · 그때의 문장 (중간보고서, 10월 제출)",q:"원문 그대로: “나는 사람을 돕는 일을 좋아한다.”",p:"10월에 낸 중간보고서에 실제로 적힌 문장입니다. 이 학생은 왜 이렇게 썼을까요? 그리고 ‘돕는 일’이란 정확히 어떤 순간을 말하는 걸까요? 학기 초 기록들을 나란히 읽으면, 이 문장이 어디에서 왔는지가 보입니다."},
+ {t:"2단계 · 장면 하나 · Good Time Journal (학기 초)",q:"GTJ 원문 (11/3 월요일): “친구 시간표 세 안을 비교해 표로 만들었다. 1시간이 금방 갔다. 또 하고 싶다.”",p:"날짜와 함께 남은 GTJ 메모입니다. ‘도왔다’는 말은 없지만, 여기서 반복되는 행동은 ‘비교한다 → 표로 만든다’입니다. 친구가 고르기 쉽게 정보를 정리한 장면이 그대로 적혀 있습니다. 이게 중간보고서의 ‘돕는 일’의 실제 모습이었습니다."},
+ {t:"3단계 · 장면 둘 · 10주차 ‘내 미래로 가는 길 찾기: 목표 정보와 지원 자원 탐색’",q:"탐색 글 속 표: “교내 멘토링 프로그램 — 신청 11/10~11/21 · 조건: 2학년 이상 · 주 1회 2시간” (프로그램들을 같은 틀로 정리)",p:"10주차 패들렛 활동에서 이 학생은 관심 있는 프로그램들의 기간·조건·신청 방법을 표로 정리했습니다. GTJ 장면과 나란히 놓으면, 두 기록 모두 ‘흩어진 정보를 표로 정리하는 행동’이 반복된다는 게 보입니다."},
+ {t:"4단계 · 지금의 문장 (12월)",q:"“누군가 선택을 어려워할 때 정보를 정리하는 일이 즐겁다.”",p:"단어 단위로 짚어 보면 — ‘사람’은 ‘선택을 어려워하는 누군가’로 (상황이 생겼고), ‘돕는 일’은 ‘정보를 정리하는 일’로 (행동이 구체적으로 바뀌었고), ‘좋아한다’는 ‘즐겁다’로 (두 장면에서 확인한 감정으로) 바뀌었습니다. 생각이 뒤집힌 게 아니라, 기록 덕분에 같은 생각을 정확히 말할 수 있게 된 것입니다."},
+ {t:"5단계 · 남은 질문과 방학 실험 (8~10번)",q:"남은 질문: “정보를 정리해 만들 때와, 친구에게 직접 설명할 때 중 어느 쪽이 더 즐거웠을까?”",p:"방학 실험은 순서까지 정했습니다. ① 1월 둘째 주 화요일, 친구가 관심 있는 프로그램들을 비교표로 만든다. ② 그날 저녁, 친구에게 표를 보여주며 직접 설명한다. ③ 만든 직후와 설명한 직후, 휴대전화 메모에 ‘집중한 정도와 이유’를 적는다 (예: “1/13 만듦, 표 칸 맞출 때 몰입”). ④ 그 주 일요일, 그동안의 메모를 나란히 읽고 어느 쪽이 더 즐거웠는지 답한다. 8번 질문 → 9번 첫 행동 → 10번 기록 계획이 이렇게 이어집니다."}
+];
+var exPanel=document.getElementById("exPanel");
+function showEx(i){
+  appState.ex=i;saveState();
+  exPanel.innerHTML="<h3>"+exData[i].t+'</h3><div class="quote">'+exData[i].q+"</div><p>"+exData[i].p+"</p>";
+  exPanel.classList.remove("pop");void exPanel.offsetWidth;exPanel.classList.add("pop");
+  document.querySelectorAll(".ex-btn").forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-ex")===i);});
+}
+document.querySelectorAll(".ex-btn").forEach(function(b){b.addEventListener("click",function(){showEx(+b.getAttribute("data-ex"));});});
+showEx(appState.ex);
+
+/* formats 14 */
+var formats=[
+ ["슬라이드","한 장에 한 가지 이야기 담기","pdf"],
+ ["활동 스크랩북","활동지·메모·사진 옆에 내 해설 붙이기","pdf"],
+ ["그림·시각노트","그림과 손글씨로 경험 정리하기","pdf"],
+ ["스크롤형 랜딩페이지","한 홈페이지를 10개 구역으로 나누기","link"],
+ ["디지털 전시회","10개 전시 지점에 내 기록과 해설 배치하기","link"],
+ ["영화 스토리보드","장면마다 스케치나 사진 한 컷과 설명 붙이기","pdf"],
+ ["웹툰·포토툰","그림이나 사진에 대사를 넣어 10개 장면 만들기","pdf"],
+ ["자기 인터뷰·잡지 특집","나에게 던지는 질문 10개와 답으로 구성하기","pdf"],
+ ["탐정 수사 파일","두 활동을 증거물로 제시하고 내가 내린 판단 설명하기","pdf"],
+ ["진로 여행 지도","활동과 방학 계획을 10개 정거장으로 연결하기","pdf"],
+ ["카드 덱·카드뉴스","순서대로 넘겨 읽는 카드 10장 만들기","pdf"],
+ ["편지 포트폴리오","그때의 나, 지금의 나, 방학의 나에게 쓰는 글 엮기","pdf"],
+ ["보드게임·진로 탐색판","1~10번 칸을 따라 읽으며 내 기록을 발견하게 만들기","pdf"],
+ ["직접 촬영한 영상 포트폴리오","브이로그·영상 일기·짧은 다큐멘터리로 구성하기","video"]
+];
+var submitText={pdf:"제출: PDF 파일 1개 (문서·슬라이드·손으로 만든 작품은 촬영·스캔해 PDF로)",link:"제출: 교수자가 열어볼 수 있는 링크 1개",video:"제출: 5분 이상의 영상을 제출하세요 — 영상 파일 1개 또는 교수자가 재생할 수 있는 링크 1개 · 10가지 내용이 순서대로 드러나게 장면이나 자막으로 구분"};
+var fmtGrid=document.getElementById("fmtGrid"),fmtDetail=document.getElementById("fmtDetail");
+formats.forEach(function(f,i){
+  var b=document.createElement("button");b.type="button";b.className="fmt-btn";
+  b.innerHTML=(i+1)+". "+f[0]+"<small>"+f[1]+"</small>";
+  b.addEventListener("click",function(){
+    appState.fmt=i;saveState();
+    document.querySelectorAll(".fmt-btn").forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    var caution=(f[2]==="link"||f[2]==="video")?'<p class="fmt-caution">주의: 링크로 제출할 때는 연결과 작동 상태를 반드시 확인한 뒤 제출하세요.</p>':"";
+    fmtDetail.innerHTML="<h3>"+(i+1)+". "+f[0]+'</h3><p>이렇게 만들 수 있어요: '+f[1]+'.</p><p>페이지로 구성하는 작품은 10페이지 이상, 다른 형식은 1~10번을 따라 읽을 수 있게 표시하세요.</p><span class="submit">'+submitText[f[2]]+"</span>"+caution;
+    fmtDetail.classList.remove("pop");void fmtDetail.offsetWidth;fmtDetail.classList.add("pop");
+  });
+  fmtGrid.appendChild(b);
+});
+/* restore saved format choice */
+if(appState.fmt>=0&&fmtGrid.children[appState.fmt])fmtGrid.children[appState.fmt].click();
+
+/* checklist */
+var checkBtns=document.querySelectorAll(".check-btn");
+function updateCheckMsg(){
+  var n=0;appState.checks=[];
+  checkBtns.forEach(function(b,i){if(b.classList.contains("on")){n++;appState.checks.push(i);}});
+  document.getElementById("checkMsg").textContent=n===4?"네 가지 점검을 모두 확인했습니다. 포트폴리오를 만들 때 이 기준으로 마지막에 한 번 더 살펴보세요.":(n>0?n+" / 4 확인":"");
+  saveState();
+}
+checkBtns.forEach(function(b){
+  b.addEventListener("click",function(){b.classList.toggle("on");b.closest(".check-item").classList.toggle("done",b.classList.contains("on"));updateCheckMsg();});
+});
+/* restore saved checklist marks */
+appState.checks.slice().forEach(function(i){if(checkBtns[i])checkBtns[i].click();});
+updateCheckMsg();
+
+/* scrollspy */
+var navLinks=document.querySelectorAll("#topnav a");
+var secs=["records","collect","portfolio","example","formats","checklist"];
+window.addEventListener("scroll",function(){
+  var cur=secs[0];
+  secs.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)cur=id;});
+  navLinks.forEach(function(a){
+    var on=a.getAttribute("href")==="#"+cur;a.classList.toggle("on",on);
+    a.classList.toggle("grn",["portfolio","example","formats","checklist"].indexOf(cur)>-1);
+  });
+},{passive:true});
+</script>
+</body>
+</html>
